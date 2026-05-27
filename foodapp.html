@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cravingo</title>
+    <link rel="stylesheet" href="foodapp.css">
+</head>
+<body style="background-color:#F0F0F0;">
+  <div class="main">
+
+    <!-- ================== Page 1: Intro  ==================== -->
+    <div class="video-container">
+      <video autoplay muted loop playsinline class="video">
+        <source src="foodappfront.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+
+      <header class="header">
+        <div class="title">
+          <h1>
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="orange" viewBox="0 0 16 16">
+              <path d="M13 .5c0-.276-.226-.506-.498-.465-1.703.257-2.94 2.012-3 8.462a.5.5 0 0 0 .498.5c.56.01 1 .13 1 1.003v5.5a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5zM4.25 0a.25.25 0 0 1 .25.25v5.122a.128.128 0 0 0 .256.006l.233-5.14A.25.25 0 0 1 5.24 0h.522a.25.25 0 0 1 .25.238l.233 5.14a.128.128 0 0 0 .256-.006V.25A.25.25 0 0 1 6.75 0h.29a.5.5 0 0 1 .498.458l.423 5.07a1.69 1.69 0 0 1-1.059 1.711l-.053.022a.92.92 0 0 0-.58.884L6.47 15a.971.971 0 1 1-1.942 0l.202-6.855a.92.92 0 0 0-.58-.884l-.053-.022a1.69 1.69 0 0 1-1.059-1.712L3.462.458A.5.5 0 0 1 3.96 0z"/>
+            </svg>
+            Cravingo
+          </h1>
+        </div>
+
+        <!-- Searchbar wrapped in relative container for dropdown -->
+        <div style="position:relative;">
+          <div class="searchbar" id="searchbarWrap">
+            <input type="text" id="searchInput" placeholder="search your city or food" class="searchbox">
+            <button class="searchbts" id="searchBtn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+              </svg>
+            </button>
+          </div>
+          <div class="search-suggestions" id="searchSuggestions"></div>
+        </div>
+      </header>
+
+      <div class="textcont">
+        <h1 class="text">From the chef's kitchen to your couch—hot, fresh, and fast</h1>
+      </div>
+    </div>
+
+    <!-- ================== Page 2: Modal overlay ==================== -->
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal" id="authModal">
+        <button class="modal-close" id="modalClose" aria-label="Close">&#x2715;</button>
+
+        <!-- Login Form -->
+        <div class="auth-panel" id="loginPanel">
+          <h2 class="modal-title">Welcome Back</h2>
+          <p class="modal-sub">Sign in to your FoodApp account</p>
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" placeholder="you@example.com">
+            <span class="field-error" id="loginEmailErr"></span>
+          </div>
+          <div class="form-group">
+            <label for="loginPass">Password</label>
+            <input type="password" id="loginPass" placeholder="Enter password">
+            <span class="field-error" id="loginPassErr"></span>
+          </div>
+          <button class="btn-primary" id="loginBtn">Login</button>
+          <p class="switch-auth">New here? <a href="#" id="toSignup">Create an account</a></p>
+        </div>
+
+        <!-- Signup Form -->
+        <div class="auth-panel hidden" id="signupPanel">
+          <h2 class="modal-title">Create Account</h2>
+          <p class="modal-sub">Join FoodApp today</p>
+          <div class="form-group">
+            <label for="signupName">Full Name</label>
+            <input type="text" id="signupName" placeholder="Your name">
+            <span class="field-error" id="signupNameErr"></span>
+          </div>
+          <div class="form-group">
+            <label for="signupEmail">Email</label>
+            <input type="email" id="signupEmail" placeholder="you@example.com">
+            <span class="field-error" id="signupEmailErr"></span>
+          </div>
+          <div class="form-group">
+            <label for="signupPass">Password</label>
+            <input type="password" id="signupPass" placeholder="Min. 6 characters">
+            <span class="field-error" id="signupPassErr"></span>
+          </div>
+          <button class="btn-primary" id="signupBtn">Sign Up</button>
+          <p class="switch-auth">Already have an account? <a href="#" id="toLogin">Log in</a></p>
+        </div>
+
+        <!-- Success Screen -->
+        <div class="auth-panel hidden" id="successPanel">
+          <div class="success-icon">&#10003;</div>
+          <h2 class="modal-title" id="successTitle">You're in!</h2>
+          <p class="modal-sub" id="successMsg">Welcome to FoodApp.</p>
+          <button class="btn-primary" id="successClose">Start Ordering</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== Page 2: Login ==================== -->
+    <div class="page2main">
+      <div class="console">
+        <button class="consolebox" id="openLogin">Login</button>
+        <button class="consolebox" id="openSignup">Sign Up</button>
+        <button class="consolebox" id="openOrder">Order</button>
+      </div>
+
+      <div class="video-containerpage2">
+        <video autoplay muted loop playsinline class="videopage2">
+          <source src="video1.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+  <!-- ===================== END PAGE 2     ===================== -->
+  <!-- ===================== PAGE 3 Filters ===================== -->
+    <div class="p3-main">
+
+  <!-- Header -->
+  <div class="p3-header">
+    <h1 class="p3-title">Order Your Feast</h1>
+    <p class="p3-subtitle">Fresh, hot &amp; delivered to your door</p>
+  </div>
+
+  <!-- Filter tabs -->
+  <div class="p3-filters">
+    <button class="p3-fbt p3-fbt--active" data-filter="all">All</button>
+    <button class="p3-fbt" data-filter="beverage">Beverages</button>
+    <button class="p3-fbt" data-filter="veg">Veg</button>
+    <button class="p3-fbt" data-filter="nonveg">Non-Veg</button>
+  </div>
+
+  <!-- Menu grid — cards injected by JS -->
+  <div class="p3-grid" id="p3Grid"></div>
+
+  <!-- Sticky cart bar — shown when cart has items -->
+  <div class="p3-cartbar" id="p3CartBar">
+    <div class="p3-cartinfo">
+      <span id="p3CartCount"></span> item(s) &nbsp;|&nbsp;
+      <strong id="p3CartTotal"></strong>
+    </div>
+    <button class="p3-checkout-btn" id="p3CheckoutBtn">
+      View Cart &#8594;
+    </button>
+  </div>
+
+</div>
+<!-- ===================== END PAGE 3 ===================== -->
+
+<!-- ===================== Page 4: Footer ================= -->
+    <div class="footermain">
+      <div class="footer2"></div>
+      <div class="footer">
+        <div>
+          <h1 style="color:yellow;">QUICK LINKS</h1><br>
+          <h2><a href="#">Home</a></h2><br>
+          <h2><a href="#">About Us</a></h2><br>
+          <h2><a href="#">Services</a></h2><br>
+          <h2><a href="#">Contact</a></h2>
+        </div>
+        <div>
+          <h1 style="color:yellow;">SUPPORT</h1><br>
+          <h2><a href="#">Help Center</a></h2><br>
+          <h2><a href="#">Terms and Conditions</a></h2><br>
+          <h2><a href="#">Privacy Policy</a></h2><br>
+          <h2><a href="#">FAQ</a></h2>
+        </div>
+    <!-- ===================== Contact and Details ===================== -->
+        <div>
+          <h1 style="color:orange;">CRAVINGO</h1>
+          <p>We create the best environment for your favourite meals. Order fresh, eat happy.</p><br>
+          <p>&copy; 2025 FoodApp. All rights reserved.</p>
+          <div style="margin-top:12px; display:flex; gap:10px;">
+            <button style="background:none;border:none;cursor:pointer;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="white" viewBox="0 0 16 16">
+                <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/>
+              </svg>
+            </button>
+            <button style="background:none;border:none;cursor:pointer;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="white" viewBox="0 0 16 16">
+                <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/>
+              </svg>
+            </button>
+            <button style="background:none;border:none;cursor:pointer;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="white" viewBox="0 0 16 16">
+                <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
+              </svg>
+            </button>
+             <button style="background:none;border:none;cursor:pointer;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="white" class="bi bi-threads" viewBox="0 0 16 16">
+                <path d="M6.321 6.016c-.27-.18-1.166-.802-1.166-.802.756-1.081 1.753-1.502 3.132-1.502.975 0 1.803.327 2.394.948s.928 1.509 1.005 2.644q.492.207.905.484c1.109.745 1.719 1.86 1.719 3.137 0 2.716-2.226 5.075-6.256 5.075C4.594 16 1 13.987 1 7.994 1 2.034 4.482 0 8.044 0 9.69 0 13.55.243 15 5.036l-1.36.353C12.516 1.974 10.163 1.43 8.006 1.43c-3.565 0-5.582 2.171-5.582 6.79 0 4.143 2.254 6.343 5.63 6.343 2.777 0 4.847-1.443 4.847-3.556 0-1.438-1.208-2.127-1.27-2.127-.236 1.234-.868 3.31-3.644 3.31-1.618 0-3.013-1.118-3.013-2.582 0-2.09 1.984-2.847 3.55-2.847.586 0 1.294.04 1.663.114 0-.637-.54-1.728-1.9-1.728-1.25 0-1.566.405-1.967.868ZM8.716 8.19c-2.04 0-2.304.87-2.304 1.416 0 .878 1.043 1.168 1.6 1.168 1.02 0 2.067-.282 2.232-2.423a6.2 6.2 0 0 0-1.528-.161"/>
+              </svg>
+             </button>
+             <button style="background:none;border:none;cursor:pointer;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="white" class="bi bi-twitter-x" viewBox="0 0 16 16">
+                <path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/>
+              </svg>
+             </button>
+          </div>
+        </div>
+      </div>
+    </div>
+<!-- ===================== END PAGE 4 ===================== -->
+  </div>
+  <!-- FIXED: script src now matches actual filename foodappjs.js -->
+  <script src="foodappjs.js"></script>
+</body>
+</html>
